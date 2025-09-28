@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro: Comparativo de Software Open Source</title>
+    <style>
+        /* --- Importación de Tipografías UNRC (Noto Sans) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+        /* --- Definición de la tipografía Patria (simulada) --- */
+        @font-face {
+            font-family: 'Patria';
+            src: local('Georgia'), local('Times New Roman'), serif;
+            font-weight: 700;
+        }
+
+        /* --- Variables de Color de la Identidad UNRC --- */
+        :root {
+            --color-guinda: #9F2241; /* Rojo */
+            --color-dorado: #BC955C; /* Amarillo */
+            --color-verde-oscuro: #235B4E; /* Verde */
+            --color-texto-principal: #333333; /* Negro Suave */
+            --color-texto-secundario: #98989A; /* Gris */
+            --color-fondo: #FFFFFF; /* Blanco */
+            --color-fondo-suave: #F9F7F5;
+        }
+
+        /* --- Estilos Generales --- */
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Noto Sans', sans-serif;
+            background-color: var(--color-fondo-suave);
+            color: var(--color-texto-principal);
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Patria', 'Georgia', serif;
+            color: var(--color-guinda);
+            font-weight: 700;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1rem;
+            color: var(--color-texto-secundario);
+        }
+        .content-block {
+            background-color: var(--color-fondo);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+        .content-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- Portada Académica --- */
+        .academic-header {
+            background-color: var(--color-guinda);
+            color: var(--color-fondo);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .academic-header h1 {
+            font-size: 1.8rem;
+            margin: 0 0 20px 0;
+            color: var(--color-fondo);
+            border-bottom: 1px solid var(--color-dorado);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .academic-details p {
+            margin: 6px 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .academic-details p strong {
+            color: var(--color-dorado);
+            font-weight: normal;
+        }
+        
+        /* --- Matriz Comparativa y Tabla de Desventajas --- */
+        .table-container { 
+            overflow-x: auto;
+            background-color: var(--color-fondo);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .custom-table th, .custom-table td {
+            padding: 18px;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        .custom-table thead th {
+            background-color: var(--color-verde-oscuro);
+            color: var(--color-fondo);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        .custom-table tbody th {
+            background-color: var(--color-fondo-suave);
+            font-weight: 700;
+            width: 20%;
+        }
+        .custom-table td {
+            color: #555;
+        }
+        .custom-table td strong {
+            color: var(--color-verde-oscuro);
+        }
+
+        /* --- Referencias --- */
+        .references-list {
+            list-style: none;
+            padding: 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .references-list li {
+            margin-bottom: 18px;
+            padding-left: 1.5em;
+            text-indent: -1.5em;
+        }
+        .references-list a {
+            color: var(--color-verde-oscuro);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .references-list a:hover {
+            text-decoration: underline;
+        }
+        .references-subtitle {
+            font-family: 'Patria', serif;
+            color: var(--color-verde-oscuro);
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--color-dorado);
+            padding-bottom: 5px;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            background-color: var(--color-guinda);
+            color: var(--color-fondo);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        footer p { margin: 0; }
+
+    </style>
+</head>
+<body>
+
+    <header class="academic-header">
+        <div class="container" style="padding: 0;">
+            <h1>Universidad Nacional Rosario Castellanos</h1>
+            <div class="academic-details">
+                <p><strong>Nombre:</strong> Juan Guillermo Martínez Flores</p>
+                <p><strong>Materia:</strong> ADAPTACIÓN DE SISTEMAS DE DISTRIBUCIÓN ABIERTA</p>
+                <p><strong>Docente:</strong> Francisco Jacob Avila Camacho</p>
+                <p><strong>Actividad:</strong> Foro de Reforzamiento: Comparativo de Software Open Source</p>
+                <p><strong>Fecha:</strong> 27 de septiembre de 2025</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="container">
+            <div class="content-block" style="margin-bottom: 50px;">
+                <h2 class="section-title" style="font-size: 2.2rem; margin-bottom: 20px;">Introducción</h2>
+                <p>La selección de una plataforma tecnológica es una decisión estratégica para cualquier modelo de negocio. En el caso de Azteca Tours, que busca innovación y eficiencia, el software de código abierto (Open Source) representa una opción viable y poderosa. El propósito de este análisis es comparar cinco plataformas Open Source relevantes para el sector turístico, evaluando su adhesión a las cinco libertades fundamentales del software. Este comparativo busca ofrecer una base sólida para que los compañeros de este foro puedan reflexionar y debatir sobre cuál sería la solución más adecuada para un negocio con las características planeadas.</p>
+            </div>
+
+            <h2 class="section-title">Comparativo de Software Open Source</h2>
+            <p class="section-subtitle">Análisis de 5 plataformas y su alineación con las libertades del software, aplicadas al modelo de negocio de Azteca Tours.</p>
+            
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Libertades del Software</th>
+                            <th>Odoo</th>
+                            <th>WordPress</th>
+                            <th>SuiteCRM</th>
+                            <th>QloApps</th>
+                            <th>ERPNext</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>1. Libertad de ejecutar el programa</th>
+                            <td><strong>Sí.</strong> La versión Community puede ser descargada y ejecutada para cualquier propósito (comercial, personal, etc.) sin restricciones.</td>
+                            <td><strong>Sí.</strong> Se puede instalar y usar para crear cualquier tipo de sitio web (blog, e-commerce, portal de reservas) sin limitación de uso.</td>
+                            <td><strong>Sí.</strong> Permite la ejecución libre para gestionar relaciones con clientes en cualquier tipo de organización, sin importar su tamaño o fin.</td>
+                            <td><strong>Sí.</strong> Diseñado para ser ejecutado como un sistema de reservas hoteleras para cualquier negocio de hospitalidad.</td>
+                            <td><strong>Sí.</strong> Puede ser implementado y ejecutado para gestionar los procesos de negocio de cualquier empresa, sin coste de licencia.</td>
+                        </tr>
+                        <tr>
+                            <th>2. Libertad de estudiar cómo funciona</th>
+                            <td><strong>Sí.</strong> El código fuente de la versión Community está disponible públicamente, permitiendo a los desarrolladores estudiarlo a fondo.</td>
+                            <td><strong>Sí.</strong> Como proyecto de código abierto, todo su funcionamiento interno es accesible para estudio, auditoría y aprendizaje.</td>
+                            <td><strong>Sí.</strong> Su código es completamente abierto, lo que facilita el estudio de sus flujos de trabajo y su lógica de negocio.</td>
+                            <td><strong>Sí.</strong> Al estar basado en PrestaShop, su estructura es abierta y puede ser estudiada para entender su funcionamiento.</td>
+                            <td><strong>Sí.</strong> Todo su código está en repositorios públicos, permitiendo un análisis completo de su arquitectura y funcionalidades.</td>
+                        </tr>
+                        <tr>
+                            <th>3. Libertad de cambiar el programa</th>
+                            <td><strong>Sí.</strong> Es altamente modular y permite modificar el código existente o crear nuevos módulos para adaptarlo a las necesidades de Azteca Tours.</td>
+                            <td><strong>Sí.</strong> Se puede modificar el núcleo, temas y plugins para personalizar completamente la apariencia y funcionalidad del sitio.</td>
+                            <td><strong>Sí.</strong> Permite una personalización profunda para adaptar los módulos de ventas, marketing y soporte a procesos específicos.</td>
+                            <td><strong>Sí.</strong> Se pueden realizar cambios en el código para añadir funcionalidades específicas que Azteca Tours requiera.</td>
+                            <td><strong>Sí.</strong> Es totalmente personalizable. Se pueden añadir o modificar "DocTypes" (documentos) para ajustarse a cualquier proceso.</td>
+                        </tr>
+                        <tr>
+                            <th>4. Libertad de acceso al código fuente</th>
+                            <td><strong>Sí.</strong> El acceso al código fuente es total para la versión Community (licencia LGPLv3), aunque la versión Enterprise tiene código propietario adicional.</td>
+                            <td><strong>Sí.</strong> El código fuente completo está disponible bajo la licencia GPLv2, garantizando el acceso perpetuo.</td>
+                            <td><strong>Sí.</strong> Distribuido bajo licencia AGPLv3, asegura que el código fuente siempre esté disponible, incluso en versiones modificadas.</td>
+                            <td><strong>Sí.</strong> El código fuente está disponible, permitiendo auditorías de seguridad y personalización.</td>
+                            <td><strong>Sí.</strong> Publicado bajo licencia GPLv3, el acceso al código fuente es una de sus características principales.</td>
+                        </tr>
+                        <tr>
+                            <th>5. Libertad de redistribuir copias</th>
+                            <td><strong>Sí.</strong> Se pueden redistribuir copias de la versión Community, tanto originales como modificadas, bajo los términos de su licencia.</td>
+                            <td><strong>Sí.</strong> Se puede compartir y redistribuir libremente el software, así como los temas y plugins derivados (bajo licencia compatible).</td>
+                            <td><strong>Sí.</strong> La licencia AGPLv3 permite la redistribución de copias originales y modificadas, asegurando que se comparta el código fuente.</td>
+                            <td><strong>Sí.</strong> Se permite la redistribución de copias del software, facilitando su difusión y uso por otras empresas.</td>
+                            <td><strong>Sí.</strong> Se pueden redistribuir copias del software original o de versiones modificadas, siempre que se respeten los términos de la licencia GPL.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <h2 class="section-title">Desventajas Comunes y Estrategias de Mitigación</h2>
+                <p class="section-subtitle">Un análisis proactivo de los desafíos del software Open Source y cómo Azteca Tours puede solventarlos.</p>
+                <div class="table-container">
+                    <table class="custom-table">
+                         <thead>
+                            <tr>
+                                <th style="width: 40%;">Desventaja Potencial</th>
+                                <th>Solución o Estrategia de Mitigación para Azteca Tours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Soporte Técnico No Garantizado</th>
+                                <td>A diferencia del software comercial, no existe una única empresa responsable del soporte. La ayuda depende de la comunidad (foros, wikis) que puede ser variable en tiempo y calidad.</td>
+                            </tr>
+                            <tr>
+                                <th>Curva de Aprendizaje</th>
+                                <td>La documentación puede ser muy técnica y menos amigable para usuarios no especializados. La personalización requiere conocimientos técnicos específicos.</td>
+                            </tr>
+                             <tr>
+                                <th>Costos Ocultos</th>
+                                <td>Aunque el software es gratuito, existen costos asociados a la implementación, personalización, capacitación del personal, mantenimiento y contratación de expertos.</td>
+                            </tr>
+                            <tr>
+                                <th>Seguridad y Vulnerabilidades</th>
+                                <td>Al ser el código abierto, puede ser analizado por actores maliciosos. La responsabilidad de aplicar parches de seguridad recae enteramente en el usuario.</td>
+                            </tr>
+                            <tr>
+                                <th>Continuidad del Proyecto</th>
+                                <td>Algunos proyectos Open Source pueden ser abandonados por sus desarrolladores, dejando el software sin actualizaciones ni soporte a futuro.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-block" style="margin-top: 50px;">
+                <h2 class="section-title" style="font-size: 2.2rem; margin-bottom: 20px;">Conclusión</h2>
+                <p>El análisis demuestra que las cinco plataformas evaluadas —Odoo, WordPress, SuiteCRM, QloApps y ERPNext— cumplen a cabalidad con las libertades fundamentales del software de código abierto. Todas garantizan el derecho de ejecutar, estudiar, modificar y distribuir el software, lo que las convierte en opciones tecnológicamente viables y éticas para Azteca Tours. La decisión final sobre cuál implementar no dependerá de las libertades que ofrecen, sino de una evaluación estratégica que considere factores como la modularidad, los costos de implementación, la facilidad de uso, la comunidad de soporte y los recursos técnicos necesarios, tal como se exploró en la experiencia de aprendizaje anterior.</p>
+            </div>
+
+            <div class="content-block" style="margin-top: 50px;">
+                <h2 class="section-title" style="font-size: 2.2rem; margin-bottom: 20px;">Referencias</h2>
+                
+                <h3 class="references-subtitle">Referencias Sugeridas (UNRC)</h3>
+                <ul class="references-list">
+                    <li>Parada, M. (2020). <em>Herramientas Open Source en la Gestión Turística</em>. OpenExpo Europe. Recuperado de <a href="https://openexpoeurope.com/es/herramientas-open-source-la-gestion-turistica/" target="_blank">https://openexpoeurope.com/es/herramientas-open-source-la-gestion-turistica/</a></li>
+                    <li>SENATUR Gobierno de Chile. (2015). <em>Manual paso a paso para el diseño de Productos Turísticos Integrados</em> [Manual]. Recuperado de <a href="https://asesoresenturismoperu.wordpress.com/wp-content/uploads/2016/08/244-manual-productos-turc3adsticos-" target="_blank">https://asesoresenturismoperu.wordpress.com/.../244-manual-productos-turc3adsticos-</a></li>
+                    <li>Studocu. (s.f.). <em>Cuadro Comparativo entre el Software Libre y Comercial</em>. Recuperado el 27 de septiembre de 2025, de <a href="https://www.studocu.com/es-mx/document/universidad-de-ciencias-y-artes-de-chiapas/psicofisiologia/cuadro-comparativo-entre-el-software-libre-y-comercial/8918563" target="_blank">https://www.studocu.com/es-mx/document/universidad-de-ciencias-y-artes-de-chiapas/.../8918563</a></li>
+                </ul>
+
+                <h3 class="references-subtitle">Software Analizado (Páginas Oficiales)</h3>
+                <ul class="references-list">
+                    <li>ERPNext. (s.f.). <em>ERPNext</em>. Recuperado de <a href="https://erpnext.com/" target="_blank">https://erpnext.com/</a></li>
+                    <li>Odoo S.A. (s.f.). <em>Odoo</em>. Recuperado de <a href="https://www.odoo.com/" target="_blank">https://www.odoo.com/</a></li>
+                    <li>QloApps. (s.f.). <em>QloApps</em>. Recuperado de <a href="https://qloapps.com/" target="_blank">https://qloapps.com/</a></li>
+                    <li>SuiteCRM. (s.f.). <em>SuiteCRM</em>. Recuperado de <a href="https://suitecrm.com/" target="_blank">https://suitecrm.com/</a></li>
+                    <li>WordPress Foundation. (s.f.). <em>WordPress.org</em>. Recuperado de <a href="https://wordpress.org/" target="_blank">https://wordpress.org/</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <h2>AZTECA TOURS</h2>
+            <p>Otro modo de ser humano y libre. Otro modo de viajar.</p>
+            <p>&copy; 2025 Azteca Tours. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
